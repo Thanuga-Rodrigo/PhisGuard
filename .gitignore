@@ -1,0 +1,74 @@
+# -----------------
+# OS / Editor
+# -----------------
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.iml
+
+# -----------------
+# Python
+# -----------------
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+phishguard_env/
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Python databases / local files
+*.db
+*.sqlite3
+
+# Python build files
+dist/
+build/
+*.egg-info/
+.eggs/
+
+# -----------------
+# Android / Kotlin
+# -----------------
+android_app/.gradle/
+android_app/build/
+android_app/app/build/
+android_app/local.properties
+android_app/captures/
+android_app/.cxx/
+
+# APK / AAB outputs
+*.apk
+*.aab
+
+# Java / Kotlin compiled files
+*.class
+
+# -----------------
+# Logs
+# -----------------
+*.log
+
+# -----------------
+# Optional: model artifacts / datasets
+# Uncomment if these are generated and too large
+# -----------------
+# models/
+# datasets/

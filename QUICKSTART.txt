@@ -1,0 +1,237 @@
+╔════════════════════════════════════════════════════════════════════════════╗
+║                     PHISHGUARD - QUICK START CARD                          ║
+║                   Copy and paste these commands!                           ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+┌────────────────────────────────────────────────────────────────────────────┐
+│ STEP 1: ACTIVATE ENVIRONMENT (Always do this first!)                      │
+└────────────────────────────────────────────────────────────────────────────┘
+
+cd /Users/thanugarodrigo/Documents/IIT/PhisGuard
+source phishguard_env/bin/activate
+
+┌────────────────────────────────────────────────────────────────────────────┐
+│ STEP 2: INSTALL DEPENDENCIES (One time only)                              │
+└────────────────────────────────────────────────────────────────────────────┘
+
+pip install -r requirements.txt
+
+┌────────────────────────────────────────────────────────────────────────────┐
+│ STEP 3: DOWNLOAD DATASET (Automated!)                                     │
+└────────────────────────────────────────────────────────────────────────────┘
+
+./download_dataset.sh
+
+✅ This downloads UCI SMS Spam Collection (5,574 messages)
+✅ Saves to: datasets/raw/sms_spam.csv
+⏱️  Takes: ~2 minutes
+
+┌────────────────────────────────────────────────────────────────────────────┐
+│ STEP 4: TRAIN MODEL (Automated!)                                          │
+└────────────────────────────────────────────────────────────────────────────┘
+
+./train_model.sh
+
+✅ Runs complete pipeline:
+   1. Dataset preparation
+   2. Preprocessing
+   3. MobileBERT training
+   4. TFLite conversion
+   5. Copy to Android assets
+
+⏱️  Takes: 60-90 minutes (grab a coffee! ☕)
+
+┌────────────────────────────────────────────────────────────────────────────┐
+│ STEP 5: START BACKEND API                                                 │
+└────────────────────────────────────────────────────────────────────────────┘
+
+Open NEW terminal:
+
+cd /Users/thanugarodrigo/Documents/IIT/PhisGuard
+source phishguard_env/bin/activate
+cd backend/api_intergration
+python app.py
+
+✅ Server runs on: http://localhost:5000
+✅ Keep this terminal open!
+
+┌────────────────────────────────────────────────────────────────────────────┐
+│ STEP 6: TEST BACKEND (Optional but recommended)                           │
+└────────────────────────────────────────────────────────────────────────────┘
+
+Open ANOTHER new terminal:
+
+curl -X POST http://localhost:5000/analyze \
+  -H "Content-Type: application/json" \
+  -d '{"text": "URGENT: Your bank account suspended. Click: http://bit.ly/fake"}'
+
+✅ Should return JSON with phishing detection result
+
+┌────────────────────────────────────────────────────────────────────────────┐
+│ STEP 7: BUILD ANDROID APP                                                 │
+└────────────────────────────────────────────────────────────────────────────┘
+
+1. Open Android Studio
+2. File → Open → Select: 
+   /Users/thanugarodrigo/Documents/IIT/PhisGuard/android_app
+3. Wait for Gradle sync (5-10 minutes first time)
+4. Click Build 🔨 (or press ⌘+F9)
+5. Fix any package errors if they appear
+
+┌────────────────────────────────────────────────────────────────────────────┐
+│ STEP 8: RUN ON DEVICE/EMULATOR                                            │
+└────────────────────────────────────────────────────────────────────────────┘
+
+Option A - Real Device (Better for demo):
+  1. Enable Developer Options on phone
+  2. Enable USB Debugging
+  3. Connect via USB
+  4. Click Run ▶️ in Android Studio
+  5. Select your device
+
+Option B - Emulator:
+  1. Tools → Device Manager
+  2. Create Virtual Device (Pixel 5, API 31)
+  3. Click Run ▶️
+  4. Select emulator
+
+┌────────────────────────────────────────────────────────────────────────────┐
+│ STEP 9: TEST THE APP                                                      │
+└────────────────────────────────────────────────────────────────────────────┘
+
+Grant permissions when app opens:
+  ✅ SMS permissions
+  ✅ Notification permissions
+
+Send test SMS from another phone:
+
+  "URGENT: Your PayPal account has been limited. 
+   Verify now: http://bit.ly/paypal-verify"
+
+✅ PhishGuard should show notification
+✅ Tap to see detailed threat analysis
+
+┌────────────────────────────────────────────────────────────────────────────┐
+│ FOR DEMONSTRATION VIDEO                                                   │
+└────────────────────────────────────────────────────────────────────────────┘
+
+See detailed guide: PROTOTYPE_DEMO_GUIDE.md
+
+Key points to demonstrate:
+  1. Show backend API running
+  2. Show model training results
+  3. Demo Android app detecting phishing SMS
+  4. Show explainability features
+  5. Show legitimate SMS not flagged
+  6. Discuss architecture and metrics
+
+Recording tools:
+  • Screen: QuickTime (macOS) or OBS Studio
+  • Android: scrcpy (brew install scrcpy)
+
+Video length: 10-15 minutes
+
+╔════════════════════════════════════════════════════════════════════════════╗
+║                        TROUBLESHOOTING                                     ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+❌ "No module named 'torch'"
+   → Run: pip install -r requirements.txt
+
+❌ "Dataset not found"
+   → Run: ./download_dataset.sh
+
+❌ "TFLite model not found"
+   → Run: ./train_model.sh
+
+❌ Android build errors
+   → Build → Clean Project → Rebuild
+
+❌ Package name errors
+   → See PROTOTYPE_DEMO_GUIDE.md Step 5, Scene 3
+
+❌ Out of memory during training
+   → Edit model_training.py: batch_size=8, num_epochs=1
+
+╔════════════════════════════════════════════════════════════════════════════╗
+║                        COMPLETE FILE LOCATIONS                             ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+📊 Dataset:
+   datasets/raw/sms_spam.csv
+
+🧠 Trained Model:
+   models/saved_models/mobilebert_phishing/
+
+📱 TFLite Model (for Android):
+   models/tflite/phishing_detector.tflite
+   android_app/app/src/main/assets/phishing_detector.tflite
+
+🔧 Backend API:
+   backend/api_intergration/app.py
+
+📱 Android App:
+   android_app/
+
+📚 Documentation:
+   README.md - Project overview
+   SETUP_GUIDE.md - Detailed setup
+   PROTOTYPE_DEMO_GUIDE.md - Demo video guide
+   CRITICAL_ISSUES.md - Known issues
+
+╔════════════════════════════════════════════════════════════════════════════╗
+║                          TIME ESTIMATES                                    ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+Task                          Time
+────────────────────────────────────────────
+Install dependencies          10 min
+Download dataset             2 min
+Train model                  60-90 min ⏰
+Setup backend                5 min
+Build Android app            20 min
+Test & verify                15 min
+────────────────────────────────────────────
+TOTAL SETUP:                 ~2-3 hours
+
+Record demo video            30-45 min
+Edit video                   30 min
+────────────────────────────────────────────
+COMPLETE PROJECT:            ~4 hours
+
+╔════════════════════════════════════════════════════════════════════════════╗
+║                    VERIFICATION COMMANDS                                   ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+Check setup status:
+  ./check_setup.sh
+
+Check dataset:
+  ls -lh datasets/raw/sms_spam.csv
+  wc -l datasets/raw/sms_spam.csv
+
+Check model:
+  ls -lh models/tflite/phishing_detector.tflite
+
+Check Android assets:
+  ls -lh android_app/app/src/main/assets/phishing_detector.tflite
+
+Test backend:
+  curl http://localhost:5000/health
+
+╔════════════════════════════════════════════════════════════════════════════╗
+║                     READY TO START? RUN THIS!                              ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+cd /Users/thanugarodrigo/Documents/IIT/PhisGuard
+source phishguard_env/bin/activate
+pip install -r requirements.txt
+./download_dataset.sh
+./train_model.sh
+
+Then wait for training to complete (~60-90 min), then:
+  cd backend/api_intergration && python app.py
+
+In parallel, open android_app/ in Android Studio!
+
+Good luck! 🚀
